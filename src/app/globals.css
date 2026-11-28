@@ -1,26 +1,207 @@
 @import "tailwindcss";
+@import "@heroui/styles";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  font-family: var(--font-exo);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background: #0d1117;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html.dark body {
+  background: #0d1117;
+  color: #e5e7eb;
+}
+
+/* Dark surfaces for the light palette used throughout the storefront. */
+html.dark [class~="bg-white"],
+html.dark [class~="bg-white/85"],
+html.dark [class~="bg-white/90"] {
+  background-color: #161c25;
+}
+
+html.dark [class*="bg-[#f7f8fa]"],
+html.dark [class*="bg-[#fbfcfd]"],
+html.dark [class*="bg-[#f8fbff]"],
+html.dark [class*="bg-[#f4f7fb]"],
+html.dark [class*="bg-[#f0f2f5]"],
+html.dark [class*="bg-[#edf0f3]"],
+html.dark [class*="bg-[#f3f6fb]"],
+html.dark [class*="bg-[#eef6ff]"],
+html.dark [class*="bg-[#e5edf8]"],
+html.dark [class*="bg-[#e0edff]"],
+html.dark [class*="bg-[#eaf1ff]"],
+html.dark [class*="bg-[#dce9fb]"],
+html.dark [class*="bg-[#e1f3ec]"],
+html.dark [class*="bg-[#effbf4]"],
+html.dark [class*="bg-[#dff5e9]"],
+html.dark [class*="bg-[#d9f7e9]"],
+html.dark [class*="bg-[#fffaf0]"],
+html.dark [class*="bg-[#fff5cf]"],
+html.dark [class*="bg-[#fce7df]"] {
+  background-color: #1b2430;
+}
+
+html.dark [class*="text-[#151922]"],
+html.dark [class*="text-[#394351]"],
+html.dark [class*="text-[#667180]"],
+html.dark [class*="text-[#5e746c]"],
+html.dark [class*="text-[#4d6b5c]"],
+html.dark [class*="text-[#5f7086]"],
+html.dark [class*="text-[#806413]"] {
+  color: #e5e7eb;
+}
+
+html.dark [class*="bg-[#f5b83d]"][class*="text-[#151922]"] {
+  color: #151922;
+}
+
+html.dark [class*="text-[#15704a]"] {
+  color: #78d6ad;
+}
+
+[class*="bg-[#E3BB70]"][class~="text-white"] {
+  color: #151922;
+}
+
+html.dark [class*="text-[#8a929f]"],
+html.dark [class*="text-[#7b8490]"],
+html.dark [class*="text-[#9aa2ad]"],
+html.dark [class*="text-[#a0a8b2]"],
+html.dark [class*="text-[#a5adb7]"] {
+  color: #a8b3c2;
+}
+
+html.dark [class*="border-[#e4e7ec]"],
+html.dark [class*="border-[#dfe4ea]"],
+html.dark [class*="border-[#edf0f3]"],
+html.dark [class*="border-[#e1e5ea]"],
+html.dark [class*="border-[#e5edf8]"],
+html.dark [class*="border-[#dfe5ed]"],
+html.dark [class*="border-[#cbd5e1]"],
+html.dark [class*="border-[#cbd2db]"] {
+  border-color: #303947;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color-scheme: dark;
+}
+button {
+  cursor: pointer;
+}
+input {
+  font-size: 16px;
+}
+
+/* Logo fade animation */
+.airsoft-logo-fade {
+  animation: airsoft-logo-fade 1.8s ease-in-out infinite;
+}
+
+@keyframes airsoft-logo-fade {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.2;
+    transform: scale(0.98);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Loading dots */
+.airsoft-dot {
+  animation: airsoft-dot 1.2s ease-in-out infinite;
+}
+
+.airsoft-dot-delay {
+  animation: airsoft-dot 1.2s ease-in-out 0.2s infinite;
+}
+
+.airsoft-dot-delay-more {
+  animation: airsoft-dot 1.2s ease-in-out 0.4s infinite;
+}
+
+@keyframes airsoft-dot {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0) scale(0.65);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.35);
+  }
+
+  70% {
+    opacity: 0.75;
+    transform: translateY(0) scale(0.9);
+  }
+}
+
+/* Optional floating background shapes */
+.airsoft-float {
+  animation: airsoft-float 7s ease-in-out infinite;
+}
+
+.airsoft-float-reverse {
+  animation: airsoft-float-reverse 8s ease-in-out infinite;
+}
+
+@keyframes airsoft-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(20px, 16px, 0);
+  }
+}
+
+@keyframes airsoft-float-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(-18px, -14px, 0);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #111720;
+  border-left: 1px solid #27313e;
+}
+::-webkit-scrollbar-thumb {
+  transition: all 0.3s;
+  min-height: 44px;
+  border: 2px solid #111720;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #E3BB70 0%, #BD974F 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 2px 7px rgba(227, 187, 112, 0.22);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #D6AE63 0%, #E3BB70 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(217, 247, 233, 0.28),
+    0 3px 10px rgba(21, 25, 34, 0.2);
+}
+::-webkit-scrollbar-corner {
+  background: #111720;
 }
